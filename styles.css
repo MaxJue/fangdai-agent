@@ -1,0 +1,177 @@
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --navy: #0f2744;
+  --blue: #1677ff;
+  --emerald: #0d9488;
+  --gold: #d97706;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+.shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 14px 36px;
+}
+.hero {
+  background: linear-gradient(135deg, #0f2744 0%, #1d4ed8 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 20px 18px;
+  box-shadow: 0 10px 24px rgba(15, 39, 68, 0.18);
+}
+.hero-badge {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  margin-bottom: 8px;
+}
+.hero h1 { margin: 0 0 6px; font-size: 24px; }
+.hero p { margin: 0; font-size: 13px; color: rgba(255, 255, 255, 0.88); }
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.tab {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 10px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.card h2 { margin: 0 0 12px; font-size: 17px; color: var(--navy); }
+.card-head h2 { margin: 0; }
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+input, select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+}
+.primary-btn {
+  margin-top: 14px;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  background: linear-gradient(135deg, #1677ff 0%, #0d9488 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ghost-btn {
+  border: 1px solid var(--blue);
+  background: #eff6ff;
+  color: var(--blue);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.verdict {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.verdict.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.metric-box {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #f9fafb;
+}
+.metric-box.winner {
+  border-color: var(--emerald);
+  background: #f0fdfa;
+}
+.metric-title { font-size: 12px; color: var(--muted); font-weight: 700; }
+.metric-big { font-size: 20px; font-weight: 800; color: var(--navy); margin: 4px 0; }
+.metric-sub { font-size: 12px; color: var(--muted); }
+.bar-row { margin: 8px 0; }
+.bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.bar-track { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #1677ff, #10b981); border-radius: 999px; }
+.bar-fill.alt { background: linear-gradient(90deg, #64748b, #94a3b8); }
+.checklist {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  margin-top: 10px;
+}
+.foot { text-align: center; font-size: 11px; color: var(--muted); margin-top: 16px; }
+@media (max-width: 520px) {
+  .grid2, .compare-grid { grid-template-columns: 1fr; }
+}

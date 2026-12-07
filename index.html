@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>房贷省息宝 · 提前还贷与LPR降息精算 Agent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-badge">支付宝智能体 · 100% 本地精算零上传</div>
+      <h1>房贷省息宝</h1>
+      <p>精准对比「缩短年限 vs 减少月供」、测算 1 月 1 日 LPR 重定价省息、守护 6 个月备用金红线，帮你把每一笔提前还贷算出最优解。</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="prepay">提前还贷对比</button>
+      <button class="tab" data-tab="lpr">LPR重定价</button>
+      <button class="tab" data-tab="cash">备用金决策</button>
+      <button class="tab" data-tab="combo">组合贷/商转公</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="tab-prepay">
+        <div class="card">
+          <div class="card-head">
+            <h2>提前还贷两方案精算</h2>
+            <button type="button" class="ghost-btn" id="loadSampleBtn">加载常见样例</button>
+          </div>
+          <div class="grid2">
+            <label>剩余本金（元）<input id="pPrincipal" type="number" value="1200000" min="0" step="10000" /></label>
+            <label>剩余期数（月）<input id="pMonths" type="number" value="240" min="1" max="360" /></label>
+            <label>当前年利率（%）<input id="pRate" type="number" value="3.6" min="0" step="0.05" /></label>
+            <label>本次提前还（元）<input id="pPrepay" type="number" value="200000" min="0" step="10000" /></label>
+            <label>违约金（元）<input id="pPenalty" type="number" value="0" min="0" step="500" /></label>
+            <label>还款方式
+              <select id="pMethod">
+                <option value="equal_installment">等额本息</option>
+                <option value="equal_principal">等额本金</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" class="primary-btn" id="calcPrepayBtn">立即精算对比</button>
+        </div>
+
+        <div class="card" id="prepayResult"></div>
+      </section>
+
+      <section class="panel" id="tab-lpr">
+        <div class="card">
+          <h2>1月1日 LPR 重定价减负测算</h2>
+          <div class="grid2">
+            <label>剩余本金（元）<input id="lPrincipal" type="number" value="1200000" min="0" step="10000" /></label>
+            <label>剩余期数（月）<input id="lMonths" type="number" value="240" min="1" max="360" /></label>
+            <label>重定价前利率（%）<input id="lOldRate" type="number" value="4.2" min="0" step="0.05" /></label>
+            <label>重定价后利率（%）<input id="lNewRate" type="number" value="3.3" min="0" step="0.05" /></label>
+            <label>还款方式
+              <select id="lMethod">
+                <option value="equal_installment">等额本息</option>
+                <option value="equal_principal">等额本金</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" class="primary-btn" id="calcLprBtn">测算降息省钱</button>
+        </div>
+        <div class="card" id="lprResult"></div>
+      </section>
+
+      <section class="panel" id="tab-cash">
+        <div class="card">
+          <h2>手头闲钱：还贷 vs 留备用金理财</h2>
+          <div class="grid2">
+            <label>手头可用现金（元）<input id="cCash" type="number" value="300000" min="0" step="10000" /></label>
+            <label>家庭月刚性支出（元）<input id="cExpense" type="number" value="15000" min="0" step="1000" /></label>
+            <label>当前房贷利率（%）<input id="cLoanRate" type="number" value="3.6" min="0" step="0.05" /></label>
+            <label>稳健理财净收益（%）<input id="cYield" type="number" value="2.3" min="0" step="0.05" /></label>
+            <label>剩余房贷本金（元）<input id="cRemain" type="number" value="1200000" min="0" step="10000" /></label>
+            <label>安全垫月数<input id="cMonths" type="number" value="6" min="3" max="12" /></label>
+          </div>
+          <button type="button" class="primary-btn" id="calcCashBtn">生成资金配置决策</button>
+        </div>
+        <div class="card" id="cashResult"></div>
+      </section>
+
+      <section class="panel" id="tab-combo">
+        <div class="card">
+          <h2>组合贷优先顺序 &amp; 商转公回本测算</h2>
+          <div class="grid2">
+            <label>商贷剩余本金（元）<input id="mComP" type="number" value="800000" min="0" step="10000" /></label>
+            <label>商贷利率（%）<input id="mComRate" type="number" value="3.8" min="0" step="0.05" /></label>
+            <label>公积金剩余本金（元）<input id="mFundP" type="number" value="500000" min="0" step="10000" /></label>
+            <label>公积金利率（%）<input id="mFundRate" type="number" value="2.85" min="0" step="0.05" /></label>
+            <label>剩余期数（月）<input id="mMonths" type="number" value="240" min="1" max="360" /></label>
+            <label>本次提前还（元）<input id="mPrepay" type="number" value="200000" min="0" step="10000" /></label>
+            <label>商转公评估/担保费（元）<input id="mFee" type="number" value="12000" min="0" step="500" /></label>
+          </div>
+          <button type="button" class="primary-btn" id="calcComboBtn">精算组合贷与商转公</button>
+        </div>
+        <div class="card" id="comboResult"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>全量金融计算均在本地浏览器完成，不收集不上传任何财务隐私；测算结果供决策参考，具体以银行实际还款计划表为准。</p>
+    </footer>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
